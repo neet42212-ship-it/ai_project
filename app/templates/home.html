@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Lab Predictor{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75 py-5">
+    <div class="col-lg-7 mb-5 mb-lg-0">
+        <div class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-4 py-2 mb-4 border border-primary border-opacity-25">
+            <i class="fa-solid fa-sparkles me-2"></i> Next-Gen AI Simulation
+        </div>
+        <h1 class="display-3 fw-bold mb-4">
+            Predict the Future <br>
+            <span class="gradient-text">with PredictiveAI</span>
+        </h1>
+        <p class="lead text-muted mb-5 pe-lg-5" style="line-height: 1.8;">
+            Experience a hackathon-winning predictive engine. Monitor real-time telemetry and forecast resource bottlenecks before they happen with our advanced Random Forest architecture.
+        </p>
+        
+        <div class="d-flex flex-wrap gap-3 mb-5">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-modern btn-primary-modern px-5">
+                <i class="fa-solid fa-gauge-high me-2"></i> Go Live
+            </a>
+            <a href="{{ url_for('simulation') }}" class="btn btn-modern btn-outline-modern px-5">
+                <i class="fa-solid fa-microscope me-2"></i> Simulator
+            </a>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-4">
+                <div class="p-4 glass-card h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-info bg-opacity-10 p-3 rounded-circle me-3">
+                            <i class="fa-solid fa-microchip text-info fs-4"></i>
+                        </div>
+                        <h6 class="mb-0 fw-bold">CPU Core</h6>
+                    </div>
+                    <p class="small text-muted mb-0">High-fidelity frequency tracking.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 glass-card h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                            <i class="fa-solid fa-memory text-primary fs-4"></i>
+                        </div>
+                        <h6 class="mb-0 fw-bold">RAM Bank</h6>
+                    </div>
+                    <p class="small text-muted mb-0">Deep memory usage analytics.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 glass-card h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-danger bg-opacity-10 p-3 rounded-circle me-3">
+                            <i class="fa-solid fa-cube text-danger fs-4"></i>
+                        </div>
+                        <h6 class="mb-0 fw-bold">GPU Unit</h6>
+                    </div>
+                    <p class="small text-muted mb-0">VRAM & load forecasting.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-5">
+        <!-- Modern Upload Card -->
+        <div class="card glass-card border-0 shadow-2xl p-2">
+            <div class="card-body p-4 p-xl-5">
+                <div class="text-center mb-5">
+                    <div class="mb-4 d-inline-block p-4 bg-primary bg-opacity-10 rounded-circle">
+                        <i class="fa-solid fa-cloud-arrow-up text-primary" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h3 class="fw-bold">Feed the AI</h3>
+                    <p class="text-muted px-4">Upload your system logs to generate instant visual insights.</p>
+                </div>
+                
+                <form action="{{ url_for('upload_dataset') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <input type="file" name="file" id="fileInput" class="d-none" accept=".csv" onchange="this.form.submit()">
+                    <div class="upload-zone-modern p-5 rounded-4 text-center" onclick="document.getElementById('fileInput').click()">
+                        <i class="fa-solid fa-file-csv fs-2 text-primary mb-3"></i>
+                        <h5 class="mb-1 fw-bold">Drop CSV Dataset</h5>
+                        <p class="text-muted small mb-0">Max size 25MB • Auto-normalization</p>
+                    </div>
+                </form>
+
+                <div class="mt-4 pt-4 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                    <span class="text-muted small"><i class="fa-solid fa-shield-halved me-1"></i> Private Processing</span>
+                    <span class="badge bg-secondary bg-opacity-25 text-muted">v2.0 Beta</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

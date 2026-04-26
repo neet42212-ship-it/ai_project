@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Dataset - Lab Predictor{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12">
+        <header class="pb-3 mb-4 border-bottom d-flex align-items-center justify-content-between">
+            <div>
+                <i class="fa-solid fa-table text-primary fs-2 me-3"></i>
+                <span class="fs-3 fw-bold">Training Data Overview</span>
+            </div>
+            <div class="d-flex gap-2">
+                <form action="{{ url_for('upload_dataset') }}" method="post" enctype="multipart/form-data" class="d-none" id="uploadForm">
+                    <input type="file" name="file" id="csvFileInput" accept=".csv" onchange="this.form.submit()">
+                </form>
+                <button class="btn btn-warning btn-glow text-dark fw-bold" onclick="document.getElementById('csvFileInput').click()">
+                    <i class="fa-solid fa-upload me-2"></i>Upload Custom CSV
+                </button>
+                <a href="{{ url_for('static', filename='../data/system_usage.csv') }}" class="btn btn-outline-primary" download>
+                    <i class="fa-solid fa-download me-2"></i>Download Default CSV
+                </a>
+            </div>
+        </header>
+        
+        <div id="uploadAlert" class="alert alert-success d-none shadow-lg border-0" role="alert">
+            <h5 class="alert-heading fw-bold"><i class="fa-solid fa-check-circle me-2"></i>Model Retrained Successfully!</h5>
+            <p>The Random Forest model has been dynamically retrained on your custom dataset.</p>
+            <hr>
+            <div class="row text-center">
+                <div class="col"><small>CPU R²:</small> <strong id="r2-cpu">--</strong></div>
+                <div class="col"><small>RAM R²:</small> <strong id="r2-ram">--</strong></div>
+                <div class="col"><small>GPU R²:</small> <strong id="r2-gpu">--</strong></div>
+            </div>
+        </div>
+        
+        <div id="uploadSpinner" class="text-center my-4 d-none">
+            <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5 class="mt-3 text-warning">Retraining AI Model... Please wait.</h5>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card glass-card border-0 shadow-lg h-100">
+            <div class="card-header bg-transparent border-0 pt-4">
+                <h5 class="fw-bold text-info"><i class="fa-solid fa-list-check me-2"></i> Features</h5>
+            </div>
+            <div class="card-body">
+                <p>The AI model was trained on historical system metrics using a <strong>Sliding Time-Window</strong> to understand workload trends.</p>
+                <ul class="list-group list-group-flush bg-transparent">
+                    <li class="list-group-item bg-transparent text-light border-secondary">
+                        <strong>CPU_t, RAM_t, GPU_t:</strong> Current resource usage (%).
+                    </li>
+                    <li class="list-group-item bg-transparent text-light border-secondary">
+                        <strong>*_t-1, *_t-2:</strong> Historical usage from the last 2 time-steps to capture the immediate trend.
+                    </li>
+                </ul>
+                <h5 class="fw-bold text-warning mt-4"><i class="fa-solid fa-bullseye me-2"></i> Targets</h5>
+                <p>The model predicts the next immediate state (time-step + 1) for each of these resources simultaneously based on the full 9-feature history.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card glass-card border-0 shadow-lg h-100">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover table-borderless align-middle">
+                        <thead class="border-bottom border-secondary">
+                            <tr>
+                                <th>Row</th>
+                                <th class="text-info">CPU (%)</th>
+                                <th class="text-success">RAM (%)</th>
+                                <th class="text-warning">GPU (%)</th>
+                                <th class="text-info opacity-75">Next CPU</th>
+                                <th class="text-success opacity-75">Next RAM</th>
+                                <th class="text-warning opacity-75">Next GPU</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>45.10</td><td>40.84</td><td>4.87</td><td>55.16</td><td>39.80</td><td>7.51</td></tr>
+                            <tr><td>2</td><td>55.16</td><td>39.80</td><td>7.51</td><td>67.68</td><td>42.34</td><td>11.44</td></tr>
+                            <tr><td>3</td><td>67.68</td><td>42.34</td><td>11.44</td><td>66.86</td><td>43.70</td><td>2.22</td></tr>
+                            <tr><td>4</td><td>66.86</td><td>43.70</td><td>2.22</td><td>70.57</td><td>44.50</td><td>26.59</td></tr>
+                            <tr><td>5</td><td>70.57</td><td>44.50</td><td>26.59</td><td>73.63</td><td>43.39</td><td>31.39</td></tr>
+                            <tr><td>6</td><td>73.63</td><td>43.39</td><td>31.39</td><td>68.91</td><td>42.10</td><td>14.05</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- AJAX upload script removed as it is replaced by automated form redirection -->
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Simulation - Lab Predictor{% endblock %}
+
+{% block head %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Receive dataset from Flask
+    const uploadedData = {{ dataset | tojson | safe if dataset else '[]' }};
+</script>
+{% endblock %}
+
+{% block content %}
+<header class="pb-3 mb-5 d-flex align-items-center justify-content-between">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="fa-solid fa-microscope text-primary me-2"></i>Simulation Engine</h2>
+        <p class="text-muted mb-0">High-fidelity visualization of historical resource telemetry.</p>
+    </div>
+    {% if dataset %}
+    <div class="d-flex align-items-center gap-3">
+        <div class="text-end d-none d-md-block">
+            <div class="text-muted small">Total Data Points</div>
+            <div class="fw-bold">{{ dataset|length }} Rows</div>
+        </div>
+        <div class="bg-primary bg-opacity-10 p-3 rounded-circle border border-primary border-opacity-25">
+            <i class="fa-solid fa-check-double text-primary"></i>
+        </div>
+    </div>
+    {% endif %}
+</header>
+
+{% if not dataset %}
+<div class="glass-card p-5 text-center my-5 animate-fade-in">
+    <div class="mb-4 d-inline-block p-4 bg-secondary bg-opacity-10 rounded-circle">
+        <i class="fa-solid fa-database fs-1 text-muted"></i>
+    </div>
+    <h4 class="fw-bold">No Dataset Active</h4>
+    <p class="text-muted mb-4">Please upload a CSV file from the Home page to initialize the simulation engine.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-modern btn-primary-modern">
+        <i class="fa-solid fa-arrow-left me-2"></i> Back to Home
+    </a>
+</div>
+{% else %}
+<div class="row g-4">
+    <!-- CPU Chart -->
+    <div class="col-12 mb-2">
+        <div class="card glass-card border-0 shadow-lg">
+            <div class="card-body p-4 p-xl-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-microchip text-secondary me-2"></i>CPU Utilization Core (%)</h5>
+                    <span class="badge rounded-pill bg-secondary bg-opacity-10 text-secondary px-3 py-2 border border-secondary border-opacity-25">Time-Series Analytics</span>
+                </div>
+                <div class="chart-container-modern" style="position: relative; height:45vh; width:100%">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RAM Chart -->
+    <div class="col-lg-6">
+        <div class="card glass-card border-0 shadow-lg h-100">
+            <div class="card-body p-4 p-xl-5">
+                <h5 class="mb-4 fw-bold"><i class="fa-solid fa-memory text-primary me-2"></i>RAM Memory Trend (%)</h5>
+                <div class="chart-container-modern" style="position: relative; height:35vh; width:100%">
+                    <canvas id="ramChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPU Chart -->
+    <div class="col-lg-6">
+        <div class="card glass-card border-0 shadow-lg h-100">
+            <div class="card-body p-4 p-xl-5">
+                <h5 class="mb-4 fw-bold"><i class="fa-solid fa-cube text-accent me-2"></i>GPU Workload Unit (%)</h5>
+                <div class="chart-container-modern" style="position: relative; height:35vh; width:100%">
+                    <canvas id="gpuChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/simulation_auto.js') }}"></script>
+{% endblock %}

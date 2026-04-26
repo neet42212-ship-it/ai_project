@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}About - Lab Predictor{% endblock %}
+
+{% block content %}
+<div class="row g-4 justify-content-center py-5">
+    <div class="col-lg-9">
+        <div class="card glass-card border-0 shadow-2xl overflow-hidden">
+            <div class="card-header bg-transparent border-bottom border-secondary border-opacity-10 pt-5 pb-4 text-center">
+                <div class="bg-primary bg-opacity-10 p-4 rounded-circle d-inline-block mb-4">
+                    <i class="fa-solid fa-circle-nodes text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h2 class="fw-bold gradient-text">Behind the Engine</h2>
+                <p class="text-muted">A deep dive into the vision and technology of Lab Predictor.</p>
+            </div>
+            <div class="card-body p-4 p-xl-5">
+                <div class="row g-5">
+                    <div class="col-md-6">
+                        <h5 class="fw-bold text-secondary mb-3"><i class="fa-solid fa-triangle-exclamation me-2"></i>The Problem</h5>
+                        <p class="text-muted" style="line-height: 1.7;">
+                            In high-density computational environments, resource bottlenecks (CPU, RAM, GPU) often occur without warning. This leads to system crashes, lost work, and severe deployment delays during critical windows like hackathons or large-scale model training.
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-microchip me-2"></i>The AI Vision</h5>
+                        <p class="text-muted" style="line-height: 1.7;">
+                            We built an intelligent, real-time predictive layer. By analyzing historical telemetry through a sliding-window Random Forest Regressor, we forecast the *immediate future* of your hardware. This gives users the "Pre-Cognition" needed to optimize workloads before failure.
+                        </p>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mb-4 mt-5 text-center"><i class="fa-solid fa-layer-group me-2 text-accent"></i>Advanced Tech Stack</h5>
+                <div class="row g-4 text-center">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="p-4 glass-card border-secondary border-opacity-10 h-100">
+                            <i class="fa-brands fa-python fs-1 text-warning mb-3"></i>
+                            <h6 class="fw-bold">Python Core</h6>
+                            <p class="small text-muted mb-0">High-performance data orchestration.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="p-4 glass-card border-secondary border-opacity-10 h-100">
+                            <i class="fa-solid fa-server fs-1 text-primary mb-3"></i>
+                            <h6 class="fw-bold">Flask Edge</h6>
+                            <p class="small text-muted mb-0">Lightweight, reactive server layer.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="p-4 glass-card border-secondary border-opacity-10 h-100">
+                            <i class="fa-solid fa-brain fs-1 text-secondary mb-3"></i>
+                            <h6 class="fw-bold">Scikit-Learn</h6>
+                            <p class="small text-muted mb-0">Predictive intelligence engine.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="p-4 glass-card border-secondary border-opacity-10 h-100">
+                            <i class="fa-solid fa-chart-line fs-1 text-accent mb-3"></i>
+                            <h6 class="fw-bold">Chart.js 4.0</h6>
+                            <p class="small text-muted mb-0">Sub-millisecond data visualization.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary border-opacity-10 p-4 text-center">
+                <span class="text-muted small">Optimized for Enterprise Hardware Monitoring • 2024 Build</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
